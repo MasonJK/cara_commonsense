@@ -1,0 +1,6 @@
+[submodule "peft"]
+	path = peft
+	url = https://github.com/MasonJK/peft.git
+[submodule "PSOFT"]
+	path = PSOFT
+	url = https://github.com/MasonJK/PSOFT.git

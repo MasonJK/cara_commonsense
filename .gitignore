@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Training output (results land in PSOFT/4-Commonsense/results/)
+PSOFT/4-Commonsense/results/
+PSOFT/4-Commonsense/results-*/
+PSOFT/4-Commonsense/experiment/
+PSOFT/4-Commonsense/wandb/
+
+# Local env / IDE
+.env
+.venv/
+venv/
+.vscode/
+.idea/
+
+# Logs
+*.log
+/tmp/cara_smoke_logs/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Local scratch
+temp/
