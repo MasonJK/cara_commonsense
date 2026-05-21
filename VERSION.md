@@ -6,6 +6,32 @@
 
 ---
 
+## [Unreleased] — 2026-05-21 (GitHub 통합 push)
+
+### Added
+
+- **`MasonJK/cara_commonsense` GitHub repo 생성** — 메인 통합 저장소.
+  - Submodules: [`peft → MasonJK/peft`](https://github.com/MasonJK/peft), [`PSOFT → MasonJK/PSOFT`](https://github.com/MasonJK/PSOFT). Clone 시 `--recursive` 한 번이면 모두 받음.
+  - 메인 repo 파일: setup_env.sh, compat_test.py, PORTABILITY.md, VERSION.md, README.md, .gitignore, .gitmodules.
+- **MasonJK/peft** — cotton-ahn/peft fork. 변경 없이 그대로 (CaRA 는 이미 cotton-ahn/peft 의 main 에 commit 되어 있음). head `55885d8`.
+- **MasonJK/PSOFT** — fei407/PSOFT fork. 우리 변경사항 + 평가 데이터셋을 commit `14dbd9d` 로 master 에 push. 변경 내역:
+  - `4-Commonsense/fine-tuning_comm.py` — CaRA dispatcher, CLI 인자, merge 스킵, save_total_limit↑ 등 (이전 섹션 참조).
+  - `4-Commonsense/script/llama-3-8b-cara.sh`, `4-Commonsense/script/smoke-cara.sh` — 신규.
+  - `4-Commonsense/dataset/` — 8-task 평가 데이터셋 + 추가 math 데이터셋 모두 commit (115 MB). 새 머신에서 LLM-Adapters repo 별도 다운로드 불필요.
+- **README.md** (신규, repo root) — 저장소 개요, 빠른 시작 명령, fair comparison 설정 표.
+
+### Changed
+
+- 로컬 `peft/` 의 origin remote: `cotton-ahn/peft` → `MasonJK/peft`.
+- 로컬 `PSOFT/` 의 origin remote: `fei407/PSOFT` → `MasonJK/PSOFT`.
+- 로컬 `cara_commonsense/` 가 일반 디렉터리에서 git repo 로 전환 — `peft/`, `PSOFT/` 가 nested git working tree 였던 것을 submodule 로 등록.
+
+### Verification
+
+- `git clone --recursive https://github.com/MasonJK/cara_commonsense.git` 을 별도 디렉터리에서 실행, 6개 메인 파일 + 두 submodule 이 올바른 commit 으로 checkout 되는 것 확인. CaRA tuner 파일들, 새 셸 스크립트들, dataset/, fine-tuning_comm.py 의 CaRA dispatcher 변경 모두 포함됨.
+
+---
+
 ## [Unreleased] — 2026-05-20 (오후, portability 준비)
 
 ### Added
