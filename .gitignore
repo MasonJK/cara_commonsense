@@ -18,6 +18,7 @@ PSOFT/4-Commonsense/wandb/
 .env
 .venv/
 venv/
+psoft_env/
 .vscode/
 .idea/
 
